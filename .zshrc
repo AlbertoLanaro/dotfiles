@@ -153,12 +153,17 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 
 # Autocompletion
 ## UV
-eval "$(uv generate-shell-completion zsh)"
+# Optionally pre-generate this file with uv generate-shell-completion zsh.
+if [[ -s "$HOME/.config/zsh/uv-completion.zsh" && -r "$HOME/.config/zsh/uv-completion.zsh" ]]; then
+  source "$HOME/.config/zsh/uv-completion.zsh"
+elif (( $+commands[uv] )); then
+  eval "$(uv generate-shell-completion zsh)"
+fi
 
 # Enable pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+eval "$(pyenv init - --no-rehash zsh)"
 
 # FZF 
 ## Set up fzf key bindings and fuzzy completion
